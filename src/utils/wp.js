@@ -78,6 +78,27 @@ export function calculateVValues(sValues) {
   return sValues.map((s) => s / totalS);
 }
 
+export function calculateVStats(vValues) {
+  const values = (vValues ?? []).filter((value) => Number.isFinite(Number(value))).map(Number);
+  if (!values.length) return { mean: 0, stdDev: 0 };
+
+  const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+  const variance = values.reduce((sum, value) => sum + ((value - mean) ** 2), 0) / values.length;
+  return { mean, stdDev: Math.sqrt(variance) };
+}
+
+export function classifyPerformance(vValue, stats) {
+  if (vValue < stats.mean) return 'kurang_baik';
+  if (vValue < stats.mean + stats.stdDev) return 'baik';
+  return 'sangat_baik';
+}
+
+export const PERFORMANCE_META = {
+  kurang_baik: { label: 'Kurang Baik', badgeVariant: 'poor' },
+  baik: { label: 'Baik', badgeVariant: 'good' },
+  sangat_baik: { label: 'Sangat Baik', badgeVariant: 'excellent' },
+};
+
 /**
  * Beri ranking berdasarkan nilai V (terbesar = rank 1).
  * @param {{ id: string|number, vValue: number }[]} items

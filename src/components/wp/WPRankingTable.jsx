@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Icon } from '../icons';
 import Badge from '../ui/Badge';
 import PaginationBar, { usePagination } from '../ui/PaginationBar';
-import { formatVPercent } from '../../utils/wp';
+import { calculateVStats, classifyPerformance, formatVPercent, PERFORMANCE_META } from '../../utils/wp';
 
 const PAGE_SIZE = 10;
 
@@ -13,6 +13,7 @@ export default function WPRankingTable({ results, title = 'Tabel Ranking' }) {
     () => [...(results ?? [])].sort((a, b) => a.rank - b.rank),
     [results]
   );
+  const vStats = useMemo(() => calculateVStats(sorted.map((row) => row.vValue)), [sorted]);
 
   const { totalItems, totalPages } = usePagination(sorted, PAGE_SIZE);
   const safePage = Math.min(page, totalPages - 1);
@@ -61,7 +62,8 @@ export default function WPRankingTable({ results, title = 'Tabel Ranking' }) {
               <th className="px-3 sm:px-4 py-3 font-semibold text-slate-700 hidden sm:table-cell">ID</th>
               <th className="px-3 sm:px-4 py-3 font-semibold text-slate-700 text-right hidden md:table-cell">S</th>
               <th className="px-3 sm:px-4 py-3 font-semibold text-slate-700 text-right">V</th>
-              <th className="px-3 sm:px-4 py-3 font-semibold text-slate-700 hidden sm:table-cell w-24">Status</th>
+              <th className="px-3 sm:px-4 py-3 font-semibold text-slate-700 hidden sm:table-cell">Catatan</th>
+              <th className="px-3 sm:px-4 py-3 font-semibold text-slate-700 hidden md:table-cell w-24">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -103,6 +105,11 @@ export default function WPRankingTable({ results, title = 'Tabel Ranking' }) {
                   {formatVPercent(row.vValue)}
                 </td>
                 <td className="px-3 sm:px-4 py-3 hidden sm:table-cell">
+                  <Badge variant={PERFORMANCE_META[classifyPerformance(row.vValue, vStats)].badgeVariant}>
+                    {PERFORMANCE_META[classifyPerformance(row.vValue, vStats)].label}
+                  </Badge>
+                </td>
+                <td className="px-3 sm:px-4 py-3 hidden md:table-cell">
                   {row.isBest ? (
                     <Badge variant="benefit">
                       <span className="inline-flex items-center gap-1">
@@ -118,6 +125,13 @@ export default function WPRankingTable({ results, title = 'Tabel Ranking' }) {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="px-4 sm:px-5 py-3 border-t border-slate-100 flex flex-wrap gap-2 items-center">
+        <span className="text-xs text-slate-500 mr-1">Catatan performa:</span>
+        {Object.entries(PERFORMANCE_META).map(([key, meta]) => (
+          <Badge key={key} variant={meta.badgeVariant}>{meta.label}</Badge>
+        ))}
       </div>
 
       <div className="px-4 sm:px-5 py-3 border-t border-slate-100 sm:hidden">

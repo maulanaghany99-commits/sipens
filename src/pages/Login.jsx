@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Icon } from '../components/icons';
+import { APP_NAME, APP_TAGLINE } from '../config/app';
 import Alert from '../components/ui/Alert';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
@@ -123,10 +124,10 @@ export default function Login() {
             </div>
             <div className="min-w-0">
               <h1 className="text-lg font-bold text-slate-900 tracking-tight leading-tight">
-                SIPENS
+                {APP_NAME}
               </h1>
               <p className="text-slate-500 text-sm leading-snug truncate">
-                Penilaian & Nominasi Sales Terbaik
+                {APP_TAGLINE}
               </p>
             </div>
           </div>

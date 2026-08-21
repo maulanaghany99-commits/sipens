@@ -11,6 +11,7 @@ import Tooltip from '../components/ui/Tooltip';
 import { useWPResult } from '../hooks/useWPResult';
 import { formatPeriodLabel } from '../lib/supabase';
 import { formatVPercent } from '../utils/wp';
+import { exportWPResultPDF } from '../utils/pdfExport';
 
 export default function WPResult() {
   const {
@@ -93,6 +94,18 @@ export default function WPResult() {
             className="w-full sm:w-auto"
           >
             Simpan Hasil
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={!wpData}
+            onClick={() => exportWPResultPDF({
+              period, periodLabel: formatPeriodLabel(period), results: wpData?.results,
+              bestSales: wpData?.bestSales,
+            })}
+            className="w-full sm:w-auto"
+          >
+            Ekspor PDF
           </Button>
         </div>
       </PageHeader>

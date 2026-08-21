@@ -52,6 +52,7 @@ export const AppIcons = {
   info: HiOutlineInformationCircle,
   search: HiOutlineMagnifyingGlass,
   tutorial: HiOutlineBookOpen,
+  testing: HiOutlineCheckCircle,
   logo: SipensLogo,
   rank1: MdLooksOne,
   rank2: MdLooksTwo,
@@ -81,4 +82,5 @@ export const navItems = [
   { to: '/wp-result', label: 'Hasil WP', shortLabel: 'WP', icon: 'wpResult' },
   { to: '/history', label: 'Riwayat', shortLabel: 'Riwayat', icon: 'history' },
   { to: '/tutorial', label: 'Tutorial', shortLabel: 'Tutorial', icon: 'tutorial' },
+  { to: '/pengujian', label: 'Pengujian Sistem', shortLabel: 'Uji', icon: 'testing' },
 ];

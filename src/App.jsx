@@ -13,6 +13,7 @@ import WPResult from './pages/WPResult';
 import History from './pages/History';
 import Tutorial from './pages/Tutorial';
 import NotFound from './pages/NotFound';
+import Testing from './pages/Testing';
 
 export default function App() {
   if (!isSupabaseConfigured) {
@@ -35,6 +36,7 @@ export default function App() {
               <Route path="wp-result" element={<WPResult />} />
               <Route path="history" element={<History />} />
               <Route path="tutorial" element={<Tutorial />} />
+              <Route path="pengujian" element={<Testing />} />
             </Route>
           </Route>
 

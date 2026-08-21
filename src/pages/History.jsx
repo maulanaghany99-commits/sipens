@@ -13,6 +13,7 @@ import Modal, { ModalFooter } from '../components/ui/Modal';
 import { useHistory } from '../hooks/useHistory';
 import { formatPeriodLabel } from '../lib/supabase';
 import { formatVPercent } from '../utils/wp';
+import { exportWPResultPDF } from '../utils/pdfExport';
 
 export default function History() {
   const {
@@ -242,6 +243,12 @@ function PeriodDetail({ data, ahpMeta, detailLoading, onDelete }) {
           </div>
           <Button variant="danger" size="sm" onClick={onDelete} className="w-full sm:w-auto shrink-0">
             Hapus Riwayat
+          </Button>
+          <Button variant="secondary" size="sm" onClick={() => exportWPResultPDF({
+            period: data.period, periodLabel: data.periodLabel, results: data.results,
+            bestSales: data.bestSales, source: 'history', savedAt: data.savedAt, ahpMeta,
+          })} className="w-full sm:w-auto shrink-0">
+            Ekspor PDF
           </Button>
         </div>
 
