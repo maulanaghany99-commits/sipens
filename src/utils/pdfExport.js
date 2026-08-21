@@ -107,7 +107,7 @@ function drawContinuationHeader(doc) {
   doc.line(MARGIN, 13, PAGE_WIDTH - MARGIN, 13);
 }
 
-export function exportWPResultPDF({ period, periodLabel, results, bestSales, source = 'wp-result', savedAt, ahpMeta }) {
+export function exportWPResultPDF({ period, periodLabel, results, bestSales, source = 'wp-result', savedAt }) {
   const doc = new jsPDF({ format: 'a4', unit: 'mm' });
   const rows = [...(results ?? [])].sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity));
   const stats = calculateVStats(rows.map((row) => row.vValue));
@@ -148,15 +148,9 @@ export function exportWPResultPDF({ period, periodLabel, results, bestSales, sou
   if (source === 'history') summaryRows.push(['Disimpan pada', formatSavedAt(savedAt)]);
   while (summaryRows.length < 5) summaryRows.push(['—', '—']);
 
-  const consistencyRows = [
-    ['lambda max', ahpMeta ? fmtNum(ahpMeta.lambda_max) : 'Tidak tersedia untuk periode ini'],
-    ['Consistency Index', ahpMeta ? fmtNum(ahpMeta.ci) : 'Tidak tersedia untuk periode ini'],
-    ['Consistency Ratio', ahpMeta ? fmtNum(ahpMeta.cr) : 'Tidak tersedia untuk periode ini'],
-    ['Status', ahpMeta ? (ahpMeta.is_consistent ? 'Konsisten CR<=0.1' : 'Tidak konsisten') : 'Tidak tersedia untuk periode ini'],
-    ['Sumber', ahpMeta ? 'Metadata AHP tersimpan' : 'Tidak tersedia untuk periode ini'],
-  ];
+  const emptyPanelRows = Array.from({ length: 5 }, () => ['', '']);
   const leftFinalY = drawPanel(doc, MARGIN, PANEL_Y, 'RINGKASAN PERIODE', summaryRows);
-  const rightFinalY = drawPanel(doc, MARGIN + PANEL_WIDTH + PANEL_GAP, PANEL_Y, consistencyRows);
+  const rightFinalY = drawPanel(doc, MARGIN + PANEL_WIDTH + PANEL_GAP, PANEL_Y, '', emptyPanelRows);
   const rankingTitleY = Math.max(leftFinalY, rightFinalY) + 8;
 
   doc.setTextColor(...NAVY);
