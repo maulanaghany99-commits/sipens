@@ -94,10 +94,21 @@ export function classifyPerformance(vValue, stats) {
 }
 
 export const PERFORMANCE_META = {
-  kurang_baik: { label: 'Kurang Baik', badgeVariant: 'poor' },
-  baik: { label: 'Baik', badgeVariant: 'good' },
-  sangat_baik: { label: 'Sangat Baik', badgeVariant: 'excellent' },
+  kurang_baik: { label: 'Kurang Baik', badgeVariant: 'poor', textColor: 'text-red-600' },
+  baik: { label: 'Baik', badgeVariant: 'good', textColor: 'text-blue-600' },
+  sangat_baik: { label: 'Sangat Baik', badgeVariant: 'excellent', textColor: 'text-amber-700' },
 };
+
+export function classifyScoreQuality(value, type) {
+  const numericValue = Number(value);
+  if (!Number.isFinite(numericValue) || numericValue < 1 || numericValue > 10) return null;
+
+  const category = type === 'cost'
+    ? numericValue <= 3 ? 'sangat_baik' : numericValue <= 7 ? 'baik' : 'kurang_baik'
+    : numericValue <= 3 ? 'kurang_baik' : numericValue <= 7 ? 'baik' : 'sangat_baik';
+  const meta = PERFORMANCE_META[category];
+  return { category, label: meta.label, color: meta.textColor };
+}
 
 /**
  * Beri ranking berdasarkan nilai V (terbesar = rank 1).

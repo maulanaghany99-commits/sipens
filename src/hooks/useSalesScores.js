@@ -89,8 +89,8 @@ export function useSalesScores(initialPeriod) {
         }
 
         const num = Number(raw);
-        if (Number.isNaN(num) || num <= 0) {
-          errors.push(`${s.name} / ${c.name}: nilai harus bilangan positif`);
+        if (Number.isNaN(num) || num < 1 || num > 10) {
+          errors.push(`${s.name} / ${c.name}: nilai harus 1-10`);
         }
       }
     }

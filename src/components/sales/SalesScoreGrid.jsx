@@ -1,8 +1,11 @@
+import { classifyScoreQuality } from '../../utils/wp';
+
 const AVATAR_COLORS = [
   'bg-violet-500', 'bg-blue-500', 'bg-teal-500', 'bg-emerald-500',
   'bg-amber-500', 'bg-rose-500', 'bg-pink-500', 'bg-indigo-500',
   'bg-cyan-500', 'bg-orange-500',
 ];
+
 function avatarColor(name) {
   const code = (name?.charCodeAt(0) ?? 0) % AVATAR_COLORS.length;
   return AVATAR_COLORS[code];
@@ -93,6 +96,7 @@ export default function SalesScoreGrid({ sales, criteria, scores, onChange, disa
                   const invalid = value !== '' && (Number.isNaN(num) || num < 1 || num > 10);
                   const filled = value !== '' && !invalid;
                   const isCost = c.type === 'cost';
+                  const quality = filled ? classifyScoreQuality(num, c.type) : null;
                   const isLastCol = colIdx === criteria.length - 1;
 
                   return (
@@ -103,7 +107,7 @@ export default function SalesScoreGrid({ sales, criteria, scores, onChange, disa
                         isLast && isLastCol ? 'rounded-br-xl' : '',
                       ].join(' ')}
                     >
-                      <div className="relative">
+                      <div className="flex flex-col">
                         <input
                           type="number"
                           min="1"
@@ -127,11 +131,12 @@ export default function SalesScoreGrid({ sales, criteria, scores, onChange, disa
                           ].join(' ')}
                           aria-label={`Nilai ${s.name} untuk ${c.name}`}
                         />
-                        {invalid && (
-                          <p className="absolute -bottom-4 left-0 right-0 text-center text-[10px] text-red-500">
-                            harus 1–10
-                          </p>
-                        )}
+                        <p className={[
+                          'min-h-4 pt-1 text-center text-[10px] leading-3 font-medium',
+                          invalid ? 'text-red-500' : quality ? quality.color : 'invisible',
+                        ].join(' ')}>
+                          {invalid ? 'harus 1–10' : quality?.label ?? '\u00a0'}
+                        </p>
                       </div>
                     </td>
                   );
