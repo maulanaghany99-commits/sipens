@@ -141,7 +141,6 @@ export function exportWPResultPDF({ period, periodLabel, results, bestSales, sou
 
   const summaryRows = [
     ['Periode', `${periodText} (${safeText(period)})`],
-    ['Metode', 'Weighted Product (WP)'],
     ['Jumlah sales', fmtNum(rows.length, 0)],
     ['Terbaik', best ? `${safeText(best.name)} (${safeText(best.employeeId)})` : '—'],
     ['Nilai V terbaik', fmtPercent(best?.vValue)],
@@ -157,7 +156,7 @@ export function exportWPResultPDF({ period, periodLabel, results, bestSales, sou
     ['Sumber', ahpMeta ? 'Metadata AHP tersimpan' : 'Tidak tersedia untuk periode ini'],
   ];
   const leftFinalY = drawPanel(doc, MARGIN, PANEL_Y, 'RINGKASAN PERIODE', summaryRows);
-  const rightFinalY = drawPanel(doc, MARGIN + PANEL_WIDTH + PANEL_GAP, PANEL_Y, 'KONSISTENSI AHP', consistencyRows);
+  const rightFinalY = drawPanel(doc, MARGIN + PANEL_WIDTH + PANEL_GAP, PANEL_Y, consistencyRows);
   const rankingTitleY = Math.max(leftFinalY, rightFinalY) + 8;
 
   doc.setTextColor(...NAVY);
